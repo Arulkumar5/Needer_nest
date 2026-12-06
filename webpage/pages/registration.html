@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration – Needers Nest</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="spinner-overlay" id="spinner"><div class="spinner"></div><span class="spinner-text">Loading...</span></div>
+
+<div class="auth-wrap">
+  <!-- Left Side -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <a href="../index.html" class="nav-logo" style="margin-bottom:32px;display:flex">
+        <div class="logo-icon"><img src="../images/logo.jpg" alt="NEEDERS NEST Logo"></div>
+        <div class="logo-text"><span class="logo-name" style="color:white">Needers<span style="color:var(--green)">Nest</span></span><span class="logo-tagline" style="color:rgba(255,255,255,0.5)">Your Need · Your Learning · Your Future</span></div>
+      </a>
+      <h2 class="auth-left-title">Join 10,000+ Learners Today! 🌟</h2>
+      <p class="auth-left-sub">Create your free account and start learning from India's most affordable online education platform.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="af-check">✓</div><span>50+ Free & Paid Courses</span></div>
+        <div class="auth-feature"><div class="af-check">✓</div><span>Expert Instructor Support</span></div>
+        <div class="auth-feature"><div class="af-check">✓</div><span>Recognized Certificates</span></div>
+        <div class="auth-feature"><div class="af-check">✓</div><span>Active Learning Community</span></div>
+        <div class="auth-feature"><div class="af-check">✓</div><span>Mobile-Friendly Platform</span></div>
+      </div>
+      <div style="margin-top:36px;padding:20px;background:rgba(255,255,255,0.08);border-radius:var(--radius);backdrop-filter:blur(10px)">
+        <div class="test-stars" style="margin-bottom:8px">★★★★★</div>
+        <p style="font-size:0.9rem;color:rgba(255,255,255,0.8);font-style:italic;margin-bottom:10px">"Joining Needers Nest was the best decision I made. I got my first job within 2 months!"</p>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.6)">— Priya S., Web Developer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Form -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <h2 class="auth-title">Create Your Account</h2>
+      <p class="auth-sub">Fill in the details below to get started for free.</p>
+
+      <form id="regForm" novalidate>
+        <div id="selectedCourseBanner" style="display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--green-light);border:1.5px solid var(--green);border-radius:var(--radius);padding:12px 16px;margin-bottom:20px;">
+          <div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--green-dark);text-transform:uppercase;letter-spacing:0.8px;">Selected Course</div>
+            <div id="selectedCourseName" style="font-size:0.98rem;font-weight:700;color:var(--charcoal);"></div>
+          </div>
+          <span style="font-size:1.3rem;">📚</span>
+        </div>
+        <input type="hidden" name="selectedCourse" id="selectedCourseInput" value="">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name <span class="req">*</span></label>
+            <input type="text" name="firstName" class="form-input" placeholder="Your first name" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name <span class="req">*</span></label>
+            <input type="text" name="lastName" class="form-input" placeholder="Your last name" required>
+            <span class="form-error"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="req">*</span></label>
+          <input type="email" name="email" class="form-input" placeholder="yourname@email.com" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mobile Number <span class="req">*</span></label>
+          <input type="tel" name="mobile" class="form-input" placeholder="8438919677" required>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">I am a <span class="req">*</span></label>
+          <select name="userType" class="form-select" required>
+            <option value="">Select your category</option>
+            <option value="school">School Student (Class 6–12)</option>
+            <option value="college">College Student</option>
+            <option value="adult">Working Adult</option>
+            <option value="jobseeker">Job Seeker</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password <span class="req">*</span></label>
+            <div style="position:relative">
+              <input type="password" name="password" class="form-input" placeholder="Min 6 characters" required style="padding-right:44px">
+              <button type="button" class="pass-toggle" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password <span class="req">*</span></label>
+            <div style="position:relative">
+              <input type="password" name="confirmPassword" class="form-input" placeholder="Repeat password" required style="padding-right:44px">
+              <button type="button" class="pass-toggle" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Referral Code (Optional)</label>
+          <input type="text" name="referral" class="form-input" placeholder="Enter referral code if any">
+        </div>
+
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" name="terms" required>
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> <span class="req">*</span></span>
+          </label>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" name="newsletter" checked>
+            <span>Send me updates about new courses and offers</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:15px">
+          Create Free Account <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or sign up with</span></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-outline-green" style="flex:1;justify-content:center;font-size:0.875rem" onclick="showToast('Google sign-up coming soon!','success')">🌐 Google</button>
+        <button class="btn btn-outline-green" style="flex:1;justify-content:center;font-size:0.875rem" onclick="showToast('Facebook sign-up coming soon!','success')">f Facebook</button>
+      </div>
+
+      <div class="auth-link">Already have an account? <a href="login.html">Sign in here</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/courses-store.js"></script>
+<script>
+// Extra password confirm validation
+document.getElementById('regForm')?.addEventListener('submit', function(e) {
+  const pwd = this.querySelector('[name="password"]');
+  const cpwd = this.querySelector('[name="confirmPassword"]');
+  if (pwd && cpwd && pwd.value !== cpwd.value) {
+    e.preventDefault();
+    cpwd.classList.add('error');
+    const err = cpwd.parentElement.nextElementSibling;
+    if (err) { err.textContent = 'Passwords do not match.'; err.classList.add('show'); }
+  }
+});
+</script>
+</body>
+</html>
+

@@ -1,0 +1,14 @@
+# Sensitive configuration & local credentials
+webpage/config/config.php
+
+# User-uploaded gallery files
+webpage/uploads/*
+!webpage/uploads/.htaccess
+
+# Composer dependencies
+webpage/vendor/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
